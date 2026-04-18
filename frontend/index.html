@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Gap Analyzer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand" onclick="showScreen('home-screen')">
+      <span class="logo-icon">📊</span> Skill Gap <span class="highlight">Analyzer</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn" onclick="showScreen('home-screen')">Home</button>
+      <button class="nav-btn" onclick="showScreen('dashboard-screen'); loadDashboard()">My History</button>
+      <button class="nav-btn hr-nav" onclick="showScreen('hr-screen')">HR Portal</button>
+    </div>
+  </nav>
+
+  <!-- Home Screen -->
+  <div id="home-screen" class="screen active">
+    <div class="hero">
+      <div class="badge">AI Powered</div>
+      <h1>Skill Gap <span class="highlight">Analyzer</span></h1>
+      <p>Upload your resume, paste a job description, and get a detailed skill gap analysis with a personalized learning roadmap.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="showScreen('upload-screen')">🎯 Target Specific Role</button>
+        <button class="btn-primary" onclick="showScreen('predictor-screen')" style="background: var(--major);">🔮 Find My Best Fit</button>
+        <button class="btn-secondary" onclick="showScreen('dashboard-screen'); loadDashboard()">📈 View My History</button>
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Skill Categories</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Job Roles</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">100+</span>
+          <span class="stat-label">Skills Tracked</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="predictor-screen" class="screen">
+    <div class="container">
+      <button class="back-btn" onclick="showScreen('home-screen')">← Back</button>
+      <h2>Predict Your Best Career Fit</h2>
+      <p class="subtitle">Upload your resume to see how you rank across all available tech roles.</p>
+      <div class="form-card">
+        <div class="form-group">
+          <label>Upload Resume (PDF)</label>
+          <div class="upload-area" id="predict-upload-area" onclick="document.getElementById('predict-resume-input').click()">
+            <div class="upload-icon">📄</div>
+            <p id="predict-upload-text">Click to upload your resume PDF</p>
+          </div>
+          <input type="file" id="predict-resume-input" accept=".pdf" style="display:none" onchange="handlePredictUpload(this)">
+        </div>
+        <button class="btn-primary full-width" onclick="findBestRole()">Discover My Best Fit</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fit-results-screen" class="screen">
+    <div class="container wide">
+      <button class="back-btn" onclick="showScreen('home-screen')">← Home</button>
+      <h2 id="best-fit-title" style="color: var(--success); margin-bottom: 20px;">Best Fit: Loading...</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>🏆 Top Career Match Details</h3>
+          <div id="best-fit-details"></div>
+        </div>
+        <div class="card">
+          <h3>🥈 Runner-Up Roles</h3>
+          <div id="runner-up-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="hr-screen" class="screen">
+    <div class="container wide">
+      <button class="back-btn" onclick="showScreen('home-screen')">← Home</button>
+      <h2>HR Dashboard: Bulk Resume Screening</h2>
+      <p class="subtitle">Upload multiple candidate resumes to instantly rank them against a job description.</p>
+      
+      <div class="form-card">
+        <div class="form-group">
+          <label>Upload Batch Resumes (Select multiple PDFs)</label>
+          <input type="file" id="bulk-resume-input" accept=".pdf" multiple class="upload-area" style="padding: 20px;">
+        </div>
+        
+        <div class="two-col">
+          <div class="form-group">
+            <label>Target Job Role</label>
+            <select id="hr-role-select">
+              <option value="data_scientist">Data Scientist</option>
+              <option value="frontend_developer">Frontend Developer</option>
+              <option value="backend_developer">Backend Developer</option>
+              <option value="fullstack_developer">Full Stack Developer</option>
+              <option value="devops_engineer">DevOps Engineer</option>
+              <option value="ml_engineer">ML Engineer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Paste Job Description</label>
+          <textarea id="hr-jd-input" placeholder="Paste the job description here..."></textarea>
+        </div>
+        <div class="form-group" style="background: var(--card2); padding: 15px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px;">
+  <label style="font-weight: 600; color: var(--primary); margin-bottom: 15px; display: block;">
+    ⚙️ Fine-Tune Algorithm Weights
+  </label>
+  
+  <label>Technical Skills (<span id="skill-val">50</span>%)</label>
+  <input type="range" id="weight-skills" min="0" max="100" value="50" oninput="updateFromSlider()">
+  
+  <div style="display: flex; gap: 15px; margin-top: 15px;">
+    <div style="flex: 1;">
+      <label style="font-size: 0.85rem; margin-bottom: 5px; display: block;">Experience (%)</label>
+      <input type="number" id="weight-exp" min="0" max="100" value="30" oninput="updateFromInputs()" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text);">
+    </div>
+    <div style="flex: 1;">
+      <label style="font-size: 0.85rem; margin-bottom: 5px; display: block;">Extras (%)</label>
+      <input type="number" id="weight-extras" min="0" max="100" value="20" oninput="updateFromInputs()" style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--text);">
+    </div>
+  </div>
+  
+  <p id="weight-warning" style="color: var(--critical); font-size: 0.85rem; font-weight: 600; margin-top: 10px; display: none;">
+    ⚠️ Total weights must equal 100%
+  </p>
+</div>
+        <button class="btn-primary full-width" onclick="analyzeBulkResumes()">Rank Candidates</button>
+      </div>
+      
+      <div id="hr-leaderboard-section" style="display: none; margin-top: 40px;">
+        <h3>🏆 Candidate Leaderboard</h3>
+        <div class="card">
+          <div id="leaderboard-results"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Screen -->
+  <div id="upload-screen" class="screen">
+    <div class="container">
+      <button class="back-btn" onclick="showScreen('home-screen')">← Back</button>
+      <h2>Analyze Your Resume</h2>
+      <p class="subtitle">Fill in the details below to get your skill gap report</p>
+
+      <div class="form-card">
+        <!-- Resume Upload -->
+        <div class="form-group">
+          <label>Upload Resume (PDF)</label>
+          <div class="upload-area" id="upload-area" onclick="document.getElementById('resume-input').click()">
+            <div class="upload-icon">📄</div>
+            <p id="upload-text">Click to upload your resume PDF</p>
+            <span>Supports PDF format only</span>
+          </div>
+          <input type="file" id="resume-input" accept=".pdf" style="display:none" onchange="handleFileUpload(this)">
+        </div>
+
+        <!-- Target Role -->
+        <div class="form-group">
+          <label>Target Job Role</label>
+          <select id="role-select">
+            <option value="data_scientist">Data Scientist</option>
+            <option value="frontend_developer">Frontend Developer</option>
+            <option value="backend_developer">Backend Developer</option>
+            <option value="fullstack_developer">Full Stack Developer</option>
+            <option value="devops_engineer">DevOps Engineer</option>
+            <option value="ml_engineer">ML Engineer</option>
+            <option value="product_manager">Product Manager</option>
+            <option value="ui_ux_designer">UI/UX Designer</option>
+          </select>
+        </div>
+
+        <!-- Job Description -->
+        <div class="form-group">
+          <label>Paste Job Description</label>
+          <textarea id="jd-input" placeholder="Paste the full job description here..."></textarea>
+        </div>
+  
+  
+  
+  <p id="weight-warning" style="color: var(--critical); font-size: 0.85rem; font-weight: 600; margin-top: 10px; display: none;">
+    ⚠️ Total weights must equal 100%
+  </p>
+</div>
+        <button class="btn-primary full-width" onclick="analyzeResume()">
+          Analyze Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="screen">
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <h2>Analyzing Your Profile</h2>
+      <div class="loading-steps">
+        <div class="loading-step active" id="step-1">✓ Extracting skills from resume...</div>
+        <div class="loading-step" id="step-2">○ Parsing job requirements...</div>
+        <div class="loading-step" id="step-3">○ Running gap analysis algorithm...</div>
+        <div class="loading-step" id="step-4">○ Generating RL-powered roadmap...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div id="results-screen" class="screen">
+    <div class="container wide">
+      <div class="results-header">
+        <button class="back-btn" onclick="showScreen('home-screen')">← Home</button>
+        <h2>Your Skill Gap Report</h2>
+        <button class="btn-secondary" onclick="showScreen('upload-screen')">Analyze Again</button>
+      </div>
+
+      <!-- Match Score -->
+      <div class="score-section">
+        <div class="score-card">
+          <canvas id="overall-chart" width="200" height="200"></canvas>
+          <div class="score-label-big" id="overall-score-text">0%</div>
+          <p>Overall Match</p>
+        </div>
+        <div class="category-scores">
+          <div class="category-card">
+            <div class="category-header">
+              <span>Technical Skills</span>
+              <span id="tech-score" class="category-score">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="tech-bar"></div>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-header">
+              <span>Soft Skills</span>
+              <span id="soft-score" class="category-score">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="soft-bar"></div>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-header">
+              <span>Domain Knowledge</span>
+              <span id="domain-score" class="category-score">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="domain-bar"></div>
+            </div>
+          </div>
+          <div class="category-card">
+            <div class="category-header">
+              <span>Tools & Platforms</span>
+              <span id="tools-score" class="category-score">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="tools-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Found -->
+      <div class="two-col">
+        <div class="card">
+          <h3>✅ Skills Found in Resume</h3>
+          <div id="matched-skills"></div>
+        </div>
+        <div class="card">
+          <h3>❌ Missing Skills</h3>
+          <div id="missing-skills"></div>
+        </div>
+      </div>
+
+      <!-- Roadmap -->
+      <div class="card">
+        <h3>🗺️ Your Learning Roadmap</h3>
+        <p class="subtitle">Prioritized by our RL algorithm based on impact and success rate</p>
+        <div id="roadmap-list"></div>
+      </div>
+
+      <!-- Experience & Education -->
+      <div class="two-col">
+        <div class="card">
+          <h3>📊 Profile Summary</h3>
+          <div id="profile-summary"></div>
+        </div>
+        <div class="card">
+          <h3>💡 Quick Tips</h3>
+          <div id="quick-tips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Screen -->
+  <div id="dashboard-screen" class="screen">
+    <div class="container wide">
+      <button class="back-btn" onclick="showScreen('home-screen')">← Back</button>
+<div style="display: flex; justify-content: space-between; align-items: center;">
+  <h2>Analytics Dashboard</h2>
+  <button class="btn-secondary" onclick="clearHistory()" style="border-color: var(--critical); color: var(--critical); padding: 8px 16px;">
+    🗑️ Clear History
+  </button>
+</div>      <p class="subtitle">Track your skill improvement over time</p>
+      <div id="dashboard-content">
+        <p style="color:#aaa">No sessions yet. Analyze your resume to see data here.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

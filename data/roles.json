@@ -1,0 +1,58 @@
+{
+    "data_scientist": {
+      "title": "Data Scientist",
+      "must_have": ["python", "machine learning", "deep learning", "sql", "pandas", "numpy", "scikit-learn"],
+      "good_to_have": ["tensorflow", "pytorch", "tableau", "power bi", "aws", "docker"],
+      "bonus": ["kubernetes", "spark", "hadoop", "airflow"],
+      "soft_skills": ["communication", "problem solving", "critical thinking", "presentation"]
+    },
+    "frontend_developer": {
+      "title": "Frontend Developer",
+      "must_have": ["html", "css", "javascript", "react", "git"],
+      "good_to_have": ["typescript", "vue", "angular", "webpack", "figma", "rest api"],
+      "bonus": ["graphql", "nodejs", "docker", "aws"],
+      "soft_skills": ["creativity", "attention to detail", "collaboration", "communication"]
+    },
+    "backend_developer": {
+      "title": "Backend Developer",
+      "must_have": ["python", "sql", "rest api", "git", "linux"],
+      "good_to_have": ["docker", "aws", "mongodb", "redis", "microservices"],
+      "bonus": ["kubernetes", "terraform", "elasticsearch", "graphql"],
+      "soft_skills": ["problem solving", "attention to detail", "teamwork", "communication"]
+    },
+    "fullstack_developer": {
+      "title": "Full Stack Developer",
+      "must_have": ["html", "css", "javascript", "react", "nodejs", "sql", "git"],
+      "good_to_have": ["typescript", "docker", "aws", "mongodb", "rest api"],
+      "bonus": ["kubernetes", "graphql", "redis", "microservices"],
+      "soft_skills": ["problem solving", "collaboration", "communication", "time management"]
+    },
+    "devops_engineer": {
+      "title": "DevOps Engineer",
+      "must_have": ["linux", "docker", "kubernetes", "git", "bash", "aws"],
+      "good_to_have": ["terraform", "jenkins", "ansible", "python", "monitoring"],
+      "bonus": ["azure", "gcp", "elasticsearch", "microservices"],
+      "soft_skills": ["problem solving", "attention to detail", "collaboration", "communication"]
+    },
+    "ml_engineer": {
+      "title": "ML Engineer",
+      "must_have": ["python", "machine learning", "tensorflow", "pytorch", "sql", "git"],
+      "good_to_have": ["docker", "aws", "kubernetes", "mlflow", "airflow"],
+      "bonus": ["spark", "scala", "rust", "c++"],
+      "soft_skills": ["problem solving", "critical thinking", "communication", "attention to detail"]
+    },
+    "product_manager": {
+      "title": "Product Manager",
+      "must_have": ["product management", "agile", "scrum", "jira", "data analysis"],
+      "good_to_have": ["sql", "figma", "tableau", "confluence", "presentation"],
+      "bonus": ["python", "aws", "machine learning"],
+      "soft_skills": ["leadership", "communication", "negotiation", "critical thinking", "collaboration"]
+    },
+    "ui_ux_designer": {
+      "title": "UI/UX Designer",
+      "must_have": ["figma", "ui/ux", "creativity", "attention to detail"],
+      "good_to_have": ["html", "css", "javascript", "adobe xd", "sketch"],
+      "bonus": ["react", "vue", "animation", "motion design"],
+      "soft_skills": ["creativity", "communication", "collaboration", "presentation", "attention to detail"]
+    }
+  }

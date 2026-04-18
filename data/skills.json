@@ -1,0 +1,26 @@
+{
+    "technical": [
+      "python", "java", "javascript", "typescript", "c++", "c#", "ruby", "go", "rust", "swift",
+      "react", "angular", "vue", "nodejs", "express", "django", "flask", "fastapi", "spring",
+      "sql", "mysql", "postgresql", "mongodb", "redis", "elasticsearch",
+      "aws", "azure", "gcp", "docker", "kubernetes", "terraform", "jenkins", "git",
+      "machine learning", "deep learning", "tensorflow", "pytorch", "scikit-learn", "keras",
+      "data analysis", "pandas", "numpy", "matplotlib", "tableau", "power bi",
+      "html", "css", "rest api", "graphql", "microservices", "linux", "bash"
+    ],
+    "soft": [
+      "communication", "leadership", "teamwork", "problem solving", "critical thinking",
+      "time management", "adaptability", "creativity", "attention to detail",
+      "project management", "collaboration", "presentation", "negotiation", "mentoring"
+    ],
+    "domain": [
+      "finance", "healthcare", "ecommerce", "education", "cybersecurity",
+      "data science", "artificial intelligence", "blockchain", "iot", "cloud computing",
+      "devops", "agile", "scrum", "product management", "ui/ux"
+    ],
+    "tools": [
+      "jira", "confluence", "slack", "figma", "postman", "vs code", "intellij",
+      "github", "gitlab", "bitbucket", "webpack", "babel", "npm", "yarn",
+      "jupyter", "google colab", "excel", "notion", "trello"
+    ]
+  }
